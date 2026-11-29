@@ -13,5 +13,22 @@ pipeline {
         sh 'mvn clean package'
       }
     }
+    stage('Deploy') {
+      steps {
+        withCredentials([
+          usernamePassword(
+            credentialsId: 'people-db-credentials',
+            usernameVariable: 'DB_USERNAME',
+            passwordVariable: 'DB_PASSWORD'
+          ),
+          string(
+            credentialsId: 'people-db-name',
+            variable: 'DB_NAME'
+          )
+        ]) {
+          sh 'docker compose up -d --build'
+        }
+      }
+    }
   }
 }
