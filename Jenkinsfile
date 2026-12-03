@@ -5,7 +5,7 @@ pipeline {
     stage('Checkout') {
       steps {
         git url: 'https://github.com/stiwar/people-rest.git',
-            branch: 'feature/jenkinsfile'
+            branch: 'feature/dockercompose'
       }
     }
     stage('Build') {
